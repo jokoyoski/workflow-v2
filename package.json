@@ -1,0 +1,47 @@
+{
+  "name": "workflow-app",
+  "version": "1.0.0",
+  "description": "Cloud-based workflow application for accounting, bookkeeping, payrolls & tax tracking",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:check": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.4.0",
+    "@types/react-select": "^5.0.1",
+    "bootstrap": "^5.3.0",
+    "lucide-react": "^0.263.1",
+    "moment": "^2.30.1",
+    "react": "^18.2.0",
+    "react-bootstrap": "^2.7.4",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.8.1",
+    "react-select": "^5.10.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.37",
+    "@types/react-dom": "^18.0.11",
+    "@typescript-eslint/eslint-plugin": "^5.59.0",
+    "@typescript-eslint/parser": "^5.59.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "eslint": "^8.38.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.3.4",
+    "typescript": "^5.0.2",
+    "vite": "^4.3.9"
+  },
+  "keywords": [
+    "workflow",
+    "accounting",
+    "bookkeeping",
+    "payroll",
+    "tax",
+    "task-management"
+  ],
+  "author": "",
+  "license": "MIT"
+}
