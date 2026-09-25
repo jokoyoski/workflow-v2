@@ -90,13 +90,16 @@ const DownloadReports: React.FC = () => {
     // Define CSV headers
     const headers = [
       'Task Name',
-      'Job Name', 
+      'Job Name',
+      'Client Name',
       'Assigned To',
       'Creator',
       'Verifier',
       'Task Status',
       'Job Status',
       'Rework Count',
+      'Is Overdue',
+      'HOD Overdue Days',
       'Start Date',
       'End Date',
       'Date Assigned',
@@ -113,12 +116,15 @@ const DownloadReports: React.FC = () => {
       ...data.map(item => [
         `"${item.taskName || ''}"`,
         `"${item.jobName || ''}"`,
+        `"${item.clientName || ''}"`,
         `"${item.assignedTo || ''}"`,
         `"${item.creator || ''}"`,
         `"${item.verifier || 'N/A'}"`,
         `"${item.taskStatus || ''}"`,
         `"${item.jobStatus || ''}"`,
         item.reworkCount || 0,
+        item.isTaskOverdue ? 'Yes' : 'No',
+        item.hodOverdueDays ?? 0,
         `"${item.jobStartDate ? formatDate(item.jobStartDate) : 'N/A'}"`,
         `"${item.endDate ? formatDate(item.endDate) : 'N/A'}"`,
         `"${item.dateAssigned ? formatDate(item.dateAssigned) : 'N/A'}"`,
@@ -359,7 +365,9 @@ const DownloadReports: React.FC = () => {
                   <thead className="bg-light">
                     <tr>
                       <th className="border-0 fw-semibold">Task & Job Details</th>
+                      <th className="border-0 fw-semibold">Client</th>
                       <th className="border-0 fw-semibold">Status & Progress</th>
+                      <th className="border-0 fw-semibold">Overdue</th>
                       <th className="border-0 fw-semibold">People Involved</th>
                       <th className="border-0 fw-semibold">Timeline</th>
                     </tr>
@@ -382,6 +390,9 @@ const DownloadReports: React.FC = () => {
                           </div>
                         </td>
                         <td className="py-3">
+                          <small className="fw-semibold">{report.clientName || 'N/A'}</small>
+                        </td>
+                        <td className="py-3">
                           <div className="small">
                             <div className="mb-1">
                               <Badge bg={getStatusBadgeVariant(report.taskStatus)}>
@@ -389,12 +400,29 @@ const DownloadReports: React.FC = () => {
                               </Badge>
                             </div>
                             <div>
-                              <strong>Job:</strong> 
+                              <strong>Job:</strong>
                               <Badge bg={getStatusBadgeVariant(report.jobStatus)} className="ms-1">
                                 {report.jobStatus}
                               </Badge>
                             </div>
                           </div>
+                        </td>
+                        <td className="py-3">
+                          {report.isTaskOverdue ? (
+                            <div>
+                              <Badge bg="danger" className="d-flex align-items-center" style={{ width: 'fit-content' }}>
+                                <AlertTriangle size={12} className="me-1" />
+                                Overdue
+                              </Badge>
+                              {report.hodOverdueDays != null && report.hodOverdueDays > 0 && (
+                                <small className="text-danger d-block mt-1">
+                                  HOD: {report.hodOverdueDays} {report.hodOverdueDays === 1 ? 'day' : 'days'}
+                                </small>
+                              )}
+                            </div>
+                          ) : (
+                            <Badge bg="secondary">On time</Badge>
+                          )}
                         </td>
                         <td className="py-3">
                           <div className="small">

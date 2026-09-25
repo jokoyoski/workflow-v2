@@ -341,11 +341,37 @@ class JobsService {
       }
 
       const data: DropdownOption[] = await response.json()
-      return data
+      return this.normalizeJobTypes(data)
     } catch (error) {
       console.error('Get job types error:', error)
       throw error
     }
+  }
+
+  private normalizeJobTypes(data: DropdownOption[]): DropdownOption[] {
+    const canonicalKey = (label: string) =>
+      label.trim().toLowerCase().replace(/\s*&\s*/g, ' and ').replace(/\s+/g, ' ')
+
+    const allowed: { key: string; order: number }[] = [
+      { key: 'audit',              order: 0 },
+      { key: 'tax and consulting', order: 1 },
+      { key: 'it',                 order: 2 },
+      { key: 'hr',                 order: 3 },
+    ]
+
+    const seen = new Set<string>()
+    const kept: (DropdownOption & { _order: number })[] = []
+
+    for (const option of data) {
+      const match = allowed.find((a) => a.key === canonicalKey(option.label))
+      if (!match || seen.has(match.key)) continue
+      seen.add(match.key)
+      kept.push({ value: option.value, label: option.label, _order: match.order })
+    }
+
+    return kept
+      .sort((a, b) => a._order - b._order)
+      .map(({ value, label }) => ({ value, label }))
   }
 
   // Get status options (static data)

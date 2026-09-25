@@ -267,10 +267,10 @@ const PendingJobsToFinish: React.FC = () => {
                       </div>
 
                       {/* Rework Count */}
-                      {task.reworkCount > 0 && (
+                      {task.userTaskRework > 0 && (
                         <div className="mb-3">
                           <Badge bg="warning" className="w-100">
-                            Rework Count: {task.reworkCount}
+                            Rework Count: {task.userTaskRework}
                           </Badge>
                         </div>
                       )}

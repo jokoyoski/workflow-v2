@@ -127,6 +127,7 @@ const Reports: React.FC = () => {
     return moment(dateString).format('MMM DD, YYYY')
   }
 
+
   if (loading) {
     return (
       <div className="min-vh-100 d-flex align-items-center justify-content-center">
@@ -366,7 +367,9 @@ const Reports: React.FC = () => {
                 <thead className="bg-light">
                   <tr>
                     <th className="border-0 fw-semibold">Task & Job</th>
+                    <th className="border-0 fw-semibold">Client</th>
                     <th className="border-0 fw-semibold">Status</th>
+                    <th className="border-0 fw-semibold">Overdue</th>
                     <th className="border-0 fw-semibold">Assigned To</th>
                     <th className="border-0 fw-semibold">Date</th>
                   </tr>
@@ -386,9 +389,26 @@ const Reports: React.FC = () => {
                         </div>
                       </td>
                       <td className="py-3">
+                        <small className="fw-semibold">{report.clientName || 'N/A'}</small>
+                      </td>
+                      <td className="py-3">
                         <Badge bg={getStatusBadgeVariant(report.taskStatus)}>
                           {report.taskStatus}
                         </Badge>
+                      </td>
+                      <td className="py-3">
+                        {report.isTaskOverdue ? (
+                          <div>
+                            <Badge bg="danger">Overdue</Badge>
+                            {report.hodOverdueDays != null && report.hodOverdueDays > 0 && (
+                              <small className="text-danger d-block mt-1">
+                                HOD: {report.hodOverdueDays} {report.hodOverdueDays === 1 ? 'day' : 'days'}
+                              </small>
+                            )}
+                          </div>
+                        ) : (
+                          <Badge bg="secondary">On time</Badge>
+                        )}
                       </td>
                       <td className="py-3">
                         <small>{report.assignedTo}</small>

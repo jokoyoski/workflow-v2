@@ -1,10 +1,10 @@
 // API Configuration
 export const API_CONFIG = {
   // Base URLs
-  // BASE_URL: 'https://workflow-api-latest.onrender.com',
-  // DASHBOARD_BASE_URL: 'https://workflow-api-latest.onrender.com',
-    BASE_URL: 'http://localhost:8080',
-  DASHBOARD_BASE_URL: 'http://localhost:8080',
+  BASE_URL: 'https://workflow-api-latest.onrender.com',
+  DASHBOARD_BASE_URL: 'https://workflow-api-latest.onrender.com',
+  // BASE_URL: 'http://localhost:8080',
+  // DASHBOARD_BASE_URL: 'http://localhost:8080',
   // API Endpoints
   ENDPOINTS: {
     AUTH: {
@@ -332,6 +332,8 @@ export interface TaskDetail {
   dateVerified: string | null
   isVerified: boolean
   reworkCount: number
+  userTaskRework: number | null
+  hodOverdueDays: number | null
   userTasks: UserTask[]
   userList: any
   reviewerList: any
@@ -637,10 +639,13 @@ export interface ReportItem {
   verifier: string | null
   endDate: string
   jobName: string
+  clientName: string | null
   dateFinished: string | null
   jobStartDate: string
   jobFinishedDate: string | null
   dateAssigned: string
+  isTaskOverdue: boolean
+  hodOverdueDays: number | null
 }
 
 export interface ReportsResponse {
@@ -780,7 +785,7 @@ export interface UserPendingTask {
   createdBy: number | null
   dateVerified: string | null
   isVerified: boolean
-  reworkCount: number
+  userTaskRework: number
   userTasks: UserTask[] | null
   userList: any[] | null
   reviewerList: any[] | null

@@ -329,6 +329,14 @@ const JobHistoryModal: React.FC<JobHistoryModalProps> = ({ show, onHide, jobId }
                                         Rework: {task.reworkCount}
                                       </Badge>
                                     )}
+                                    {task.isTaskOverdue && (
+                                      <Badge bg="danger" className="small ms-1 d-inline-flex align-items-center">
+                                        <AlertTriangle size={12} className="me-1" />
+                                        Overdue{task.hodOverdueDays && task.hodOverdueDays > 0
+                                          ? ` (HOD ${task.hodOverdueDays} ${task.hodOverdueDays === 1 ? 'day' : 'days'})`
+                                          : ''}
+                                      </Badge>
+                                    )}
                                   </div>
                                 </td>
                                 <td className="py-3">
@@ -478,6 +486,16 @@ const JobHistoryModal: React.FC<JobHistoryModalProps> = ({ show, onHide, jobId }
                                   <div className="d-flex justify-content-between mb-2">
                                     <span>Assigned Tasks:</span>
                                     <Badge bg="info">{taskList.filter(t => t.isAssigned).length}</Badge>
+                                  </div>
+                                  <div className="d-flex justify-content-between mb-2">
+                                    <span>Overdue Tasks:</span>
+                                    <Badge bg="danger">{taskList.filter(t => t.isTaskOverdue).length}</Badge>
+                                  </div>
+                                  <div className="d-flex justify-content-between">
+                                    <span>Total HOD Overdue Days:</span>
+                                    <Badge bg="danger">
+                                      {taskList.reduce((sum, task) => sum + (task.hodOverdueDays ?? 0), 0)}
+                                    </Badge>
                                   </div>
                                 </div>
                               </Card.Body>
