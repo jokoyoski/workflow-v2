@@ -1,8 +1,8 @@
 // API Configuration
 export const API_CONFIG = {
   // Base URLs
-  BASE_URL: 'https://workflow-api-latest.onrender.com',
-  DASHBOARD_BASE_URL: 'https://workflow-api-latest.onrender.com',
+  BASE_URL: 'https://workflow-api3-latest.onrender.com',
+  DASHBOARD_BASE_URL: 'https://workflow-api3-latest.onrender.com',
   // BASE_URL: 'http://localhost:8080',
   // DASHBOARD_BASE_URL: 'http://localhost:8080',
   // API Endpoints
